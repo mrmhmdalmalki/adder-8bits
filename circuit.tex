@@ -16,7 +16,7 @@
 
 \begin{document}
 \begin{circuitikz}[line width=1.1pt, scale=1.0, transform shape]
-  \ctikzset{logic ports=american, logic ports/thickness=1.1}
+  \ctikzset{logic ports=american, logic ports/thickness=1}
 
   % ---------- gates ----------
   \node[xor port] (x1) at (5.5, 9.0) {};   % A XOR B      = sum1
@@ -33,10 +33,12 @@
   % ---------- straight leads on every routed pin (distinct lengths -> distinct x) ----------
   \draw (a1.in 1) -- ++(-1.3,0) coordinate (a1a);
   \draw (a1.in 2) -- ++(-0.9,0) coordinate (a1b);
-  \draw (x2.in 1) -- ++(-1.3,0) coordinate (x2a);
-  \draw (x2.in 2) -- ++(-1.0,0) coordinate (x2b);
-  \draw (a2.in 1) -- ++(-1.7,0) coordinate (a2a);
-  \draw (a2.in 2) -- ++(-1.5,0) coordinate (a2b);
+  % distinct, well-separated turn-x for the four sum1/Cin feeds (de-congested):
+  %   sum1->AND2 at -3.34, Cin->AND2 at -2.54, Cin->XOR2 at -1.54, sum1->XOR2 at -0.74
+  \draw (x2.in 1) -- ++(-0.74,0) coordinate (x2a);
+  \draw (x2.in 2) -- ++(-1.54,0) coordinate (x2b);
+  \draw (a2.in 1) -- ++(-3.34,0) coordinate (a2a);
+  \draw (a2.in 2) -- ++(-2.54,0) coordinate (a2b);
   \draw (o1.in 1) -- ++(-1.0,0) coordinate (o1a);
   \draw (o1.in 2) -- ++(-1.4,0) coordinate (o1b);
 
