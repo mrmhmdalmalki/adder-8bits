@@ -5,7 +5,7 @@
 %  box (8 bits) plus the final carry C8.  Eight full adders FA0..FA7 in
 %  the middle; the carry ripples from FA0 (right) up to FA7 (left).
 %  Green = A bits, cyan = B bits, red = carry chain, violet = sum.
-%  Works on TWO'S-COMPLEMENT signed numbers (see README).
+%  A plain binary adder: carry-in C0, carry-out C8 (signed/subtract = ALU's job).
 %  Compile:  pdflatex wiring.tex
 % ============================================================
 \documentclass[border=20pt]{standalone}
@@ -61,7 +61,7 @@
   }
   % C0 = 0 into FA0 (far right) ; C8 out of FA7 (far left) up into the Sum box
   \draw[Cw] (16.0+0.45,7.1) -- (18.2,7.1);
-  \node[anchor=west,font=\footnotesize] at (18.25,7.1) {$C_0 = 0$ (add)};
+  \node[anchor=west,font=\footnotesize] at (18.25,7.1) {$C_0$ (carry-in, tie to $0$)};
   \draw[Cw] (7.0-0.45,7.1) -- (4.4,7.1) -- (4.4,8.78);
   \draw[fill=red!14] (4.08,8.78) rectangle (4.72,9.42);  \node[font=\scriptsize] at (4.4,9.1){$C_8$};
 
@@ -71,10 +71,10 @@
      boards in a row above them.  For each bit \(b\): run \textcolor{green!55!black}{$A_b$} into the
      full adder's first input and \textcolor{cyan!60!black}{$B_b$} into its second; bring the
      \textcolor{red!75}{carry} out of FA$_b$'s left into FA$_{b+1}$'s carry-in on the right, so it
-     ripples right\,$\to$\,left.  Tie FA$_0$'s carry-in to \textbf{0} for plain addition.  Each
-     FA$_b$ drives its \textcolor{violet!70}{sum bit $S_b$} straight up into the Sum box, and FA$_7$'s
-     carry-out is the 9th bit $C_8$.  The very same wiring adds signed two's-complement numbers
-     (see the README).};
+     ripples right\,$\to$\,left.  Tie FA$_0$'s carry-in $C_0$ to \textbf{0} to add two numbers on
+     their own.  Each FA$_b$ drives its \textcolor{violet!70}{sum bit $S_b$} straight up into the Sum
+     box, and FA$_7$'s carry-out is the 9th bit $C_8$.  This is a plain binary adder -- signed
+     numbers, subtraction and overflow are the ALU's job, not the adder's.};
 
 \end{tikzpicture}
 \end{document}

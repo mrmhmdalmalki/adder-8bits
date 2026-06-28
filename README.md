@@ -1,11 +1,13 @@
-# 8-Bit Adder (ripple-carry, two's-complement)
+# 8-Bit Adder (ripple-carry)
 
-This is an **8-bit adder**: it takes two 8-bit numbers — **A** (`A7…A0`) and **B** (`B7…B0`) —
-and produces their 8-bit **sum** (`S7…S0`) plus a final **carry-out** (`C8`). It is the heart of
-a CPU's arithmetic unit.
+This is a plain **8-bit binary adder**, the same kind found in any chip: it takes two 8-bit
+numbers — **A** (`A7…A0`) and **B** (`B7…B0`) — plus a **carry-in** (`C0`), and produces their
+8-bit **sum** (`S7…S0`) and a final **carry-out** (`C8`). It just adds; it does **not** care
+whether the bits are meant as signed or unsigned numbers.
 
-It works on **two's-complement** numbers, which means the very same circuit handles **signed**
-values (positive *and* negative) and, with one small trick, **subtraction** too.
+The carry-in/carry-out make it a general building block — tie `C0 = 0` to add two numbers on
+their own, or chain several of these to add wider numbers. (Signed arithmetic, subtraction and
+overflow flags are the job of the **ALU** built *around* this adder, not of the adder itself.)
 
 ### Symbol
 
@@ -42,55 +44,17 @@ most-significant (`FA7`, on the left):
   `Input B` (cyan) — each one **8 separate bit-squares**.
 - For each bit `b`, `Ab` (green) goes into the full adder's first input and `Bb` (cyan) into its
   second; the **Sum** box is on **top**, with `Sb` driven straight up out of `FAb`.
-- `FA0` gets carry-in `C0 = 0` (for plain addition); the red carry chain ripples right → left.
-- The last carry `C8` comes out the **top-left** — it's the **9th bit** of the answer (a carry/overflow).
+- `FA0` gets carry-in `C0` (tie it to `0` to add two numbers on their own); the red carry chain
+  ripples right → left.
+- The last carry `C8` comes out the **top-left** — it's the **9th bit** of the answer (the
+  carry-out).
 
 This is the simplest adder to build and understand. (It's "slow" only because each carry waits
 for the one before it — fine for a learning CPU.)
 
----
-
-## Two's complement — signed numbers and subtraction
-
-The same 8 bits can mean an **unsigned** number `0…255`, *or* a **signed** number `−128…+127`
-using **two's complement**. This is the representation every real CPU uses, because **one adder
-does everything.**
-
-**How a negative number is written:** to get `−N`, take `+N`, **flip every bit, then add 1.**
-
-| Decimal | Two's-complement byte |
-|:--:|:--:|
-| `+5` | `0000 0101` |
-| `−5` | `1111 1011`  (flip `0000 0101` → `1111 1010`, +1) |
-| `−1` | `1111 1111` |
-| `−128` | `1000 0000` |
-| `+127` | `0111 1111` |
-
-The **top bit is the sign** (`0` = positive, `1` = negative).
-
-**Why it's great:** to add a positive and a negative number, you **just add the bits normally** —
-this exact ripple-carry adder gives the right signed answer, no special case. Example `7 + (−5)`:
-
-```
-   0000 0111   ( +7 )
- + 1111 1011   ( −5 )
- -----------
-  10000 0010   ->  carry out C8 is discarded, result = 0000 0010 = +2   ✓
-```
-
-**Subtraction for free:** `A − B = A + (−B) = A + (flip B) + 1`. So to make this adder
-**subtract**, add two things:
-1. an **inverter (NOT gate) on each B bit** — controlled by a "subtract" line, usually an
-   **XOR gate** on each `Bb` (XOR with 0 = pass through, XOR with 1 = flip), and
-2. feed that same subtract line into **`C0`** (the carry-in) — that's the "`+1`".
-
-With `subtract = 0` it adds; with `subtract = 1` it subtracts. (This add/subtract upgrade is a
-natural next board to build on top of this one.)
-
-**Overflow (signed):** the answer is too big for 8 bits when the carry **into** the top bit
-differs from the carry **out** of it — i.e. `C7 ≠ C8`. (Equivalently: adding two numbers of the
-*same* sign produced a result of the *opposite* sign.) A real ALU taps `C7` and `C8` into an XOR
-to make an **overflow flag**.
+> **Where signed numbers / subtraction live:** they are **not** part of this adder. An **ALU**
+> wraps extra logic *around* it — e.g. XOR gates on the `B` inputs plus the carry-in to flip the
+> sign, and a `C7 ⊕ C8` overflow flag — but the adder shown here stays a plain binary adder.
 
 ---
 
@@ -121,8 +85,7 @@ Wire them per the picture above: `A` and `B` bits to each full adder, carry-out 
 ## Standards and references
 
 - *Adder (electronics) — ripple-carry*, Wikipedia ([wikipedia.org](https://en.wikipedia.org/wiki/Adder_(electronics)#Ripple-carry_adder)).
-- *Two's complement*, Wikipedia ([wikipedia.org](https://en.wikipedia.org/wiki/Two%27s_complement)).
-- M. M. Mano, *Digital Design*, Pearson (binary adders, two's complement).
+- M. M. Mano, *Digital Design*, Pearson (binary adders).
 - D. A. Patterson and J. L. Hennessy, *Computer Organization and Design* (arithmetic, ALU).
 - T. L. Floyd, *Digital Fundamentals*, Pearson.
 
