@@ -1,79 +1,79 @@
 % ============================================================
 %  8-bit ripple-carry adder - the whole picture.
 %  Inputs at the BOTTOM: two boxes side by side, Input A (left) and
-%  Input B (right), each 8 little bit-squares.  Output on TOP: the Sum
-%  box (8 bits) plus the final carry C8.  Eight full adders FA0..FA7 in
-%  the middle; the carry ripples from FA0 (right) up to FA7 (left).
-%  Green = A bits, cyan = B bits, red = carry chain, violet = sum.
-%  A plain binary adder: carry-in C0, carry-out C8 (signed/subtract = ALU's job).
+%  Input B (right), each 8 little bit-squares (bits 1..8).  Output on
+%  TOP: the Sum box (S1..S8) plus the final carry C8.  Eight full adders
+%  FA1..FA8 in the middle; the carry ripples from FA1 (right) up to FA8
+%  (left).  Green = A bits, cyan = B bits, red = carry chain, violet = sum.
+%  A plain binary adder: carry-in C0, carry-out C8 (signed/subtract = ALU).
 %  Compile:  pdflatex wiring.tex
 % ============================================================
-\documentclass[border=20pt]{standalone}
+\documentclass[border=22pt]{standalone}
 \usepackage{tikz}
 \usepackage{amsmath}
 \usetikzlibrary{calc}
 
 \begin{document}
-\begin{tikzpicture}[line width=0.9pt, font=\sffamily,
-    Aw/.style={green!55!black, line width=1.0pt},
-    Bw/.style={cyan!60!black, line width=1.0pt},
-    Cw/.style={red!75, line width=1.1pt},
-    Sw/.style={violet!70, line width=1.0pt}]
+\begin{tikzpicture}[line width=1.1pt, font=\sffamily,
+    Aw/.style={green!55!black, line width=1.1pt},
+    Bw/.style={cyan!60!black, line width=1.1pt},
+    Cw/.style={red!75,        line width=1.1pt},
+    Sw/.style={violet!70,     line width=1.1pt}]
 
-  \def\dx{1.3}
+  \def\dx{1.6}
 
   % ---------- outer labelled boxes ----------
-  \draw[thick,rounded corners=4pt,fill=green!6] (0.4,-0.05) rectangle (10.6,0.95);
-  \node[font=\bfseries,anchor=north] at (5.5,-0.25) {Input $A$  (8 bits)};
-  \draw[thick,rounded corners=4pt,fill=cyan!6] (12.4,-0.05) rectangle (22.6,0.95);
-  \node[font=\bfseries,anchor=north] at (17.5,-0.25) {Input $B$  (8 bits)};
-  \draw[thick,rounded corners=4pt,fill=violet!6] (3.9,8.55) rectangle (16.3,9.65);
-  \node[font=\bfseries,anchor=south] at (10.1,9.7) {Sum  (8 bits)  $+$  carry-out $C_8$};
+  \draw[rounded corners=4pt,fill=green!6] (0.3,-0.05) rectangle (12.9,0.95);
+  \node[font=\bfseries,anchor=north] at (6.6,-0.3) {Input $A$  (8 bits)};
+  \draw[rounded corners=4pt,fill=cyan!6] (14.4,-0.05) rectangle (26.5,0.95);
+  \node[font=\bfseries,anchor=north] at (20.45,-0.3) {Input $B$  (8 bits)};
+  \draw[rounded corners=4pt,fill=violet!6] (5.9,8.55) rectangle (19.9,9.65);
+  \node[font=\bfseries,anchor=south] at (12.9,9.7) {Sum  (8 bits)  $+$  carry-out $C_8$};
 
   % ---------- per bit: squares, full adder, sum square, and the wiring ----------
   \foreach \b in {0,...,7}{
     \pgfmathsetmacro\xa{1.0+(7-\b)*\dx}
-    \pgfmathsetmacro\xbb{13.0+(7-\b)*\dx}
-    \pgfmathsetmacro\xf{7.0+(7-\b)*\dx}
+    \pgfmathsetmacro\xbb{14.8+(7-\b)*\dx}
+    \pgfmathsetmacro\xf{7.9+(7-\b)*\dx}
     \pgfmathsetmacro\yl{1.6+\b*0.5}
+    \pgfmathtruncatemacro\n{\b+1}
     % bit squares
-    \draw[fill=green!16] (\xa-0.32,0.18) rectangle (\xa+0.32,0.82);  \node[font=\scriptsize] at (\xa,0.5){$A_{\b}$};
-    \draw[fill=cyan!18] (\xbb-0.32,0.18) rectangle (\xbb+0.32,0.82); \node[font=\scriptsize] at (\xbb,0.5){$B_{\b}$};
-    \draw[fill=violet!16] (\xf-0.32,8.78) rectangle (\xf+0.32,9.42); \node[font=\scriptsize] at (\xf,9.1){$S_{\b}$};
+    \draw[fill=green!16] (\xa-0.32,0.18) rectangle (\xa+0.32,0.82);  \node[font=\scriptsize] at (\xa,0.5){$A_{\n}$};
+    \draw[fill=cyan!18] (\xbb-0.32,0.18) rectangle (\xbb+0.32,0.82); \node[font=\scriptsize] at (\xbb,0.5){$B_{\n}$};
+    \draw[fill=violet!16] (\xf-0.32,8.78) rectangle (\xf+0.32,9.42); \node[font=\scriptsize] at (\xf,9.1){$S_{\n}$};
     % full adder block
-    \draw[thick,rounded corners=2pt,fill=orange!13] (\xf-0.45,6.4) rectangle (\xf+0.45,7.8);
-    \node[font=\scriptsize\bfseries] at (\xf,7.1){FA$_{\b}$};
-    % A bit -> FA left input  (up, across its lane, up)
-    \draw[Aw] (\xa,0.95) -- (\xa,\yl) -- (\xf-0.24,\yl) -- (\xf-0.24,6.4);
-    % B bit -> FA right input (up, across its lane, up)
-    \draw[Bw] (\xbb,0.95) -- (\xbb,\yl) -- (\xf+0.24,\yl) -- (\xf+0.24,6.4);
+    \draw[rounded corners=2pt,fill=orange!13] (\xf-0.45,6.4) rectangle (\xf+0.45,7.8);
+    \node[font=\scriptsize\bfseries] at (\xf,7.1){FA$_{\n}$};
+    % A bit -> FA left input ; B bit -> FA right input (up, across its lane, up)
+    \draw[Aw] (\xa,0.95) -- (\xa,\yl) -- (\xf-0.22,\yl) -- (\xf-0.22,6.4);
+    \draw[Bw] (\xbb,0.95) -- (\xbb,\yl) -- (\xf+0.22,\yl) -- (\xf+0.22,6.4);
     % sum bit -> sum box (stop at the box edge, like the input wires)
     \draw[Sw] (\xf,7.8) -- (\xf,8.55);
   }
 
-  % ---------- carry chain: FA_b Cout (left) -> FA_{b+1} Cin (right) ----------
+  % ---------- carry chain: FA_n Cout (left) -> FA_{n+1} Cin (right) ----------
   \foreach \b in {0,...,6}{
-    \pgfmathsetmacro\xf{7.0+(7-\b)*\dx}
-    \pgfmathsetmacro\xfn{7.0+(6-\b)*\dx}
+    \pgfmathsetmacro\xf{7.9+(7-\b)*\dx}
+    \pgfmathsetmacro\xfn{7.9+(6-\b)*\dx}
     \pgfmathtruncatemacro\ci{\b+1}
     \draw[Cw] (\xf-0.45,7.1) -- (\xfn+0.45,7.1);
     \node[Cw,font=\scriptsize,fill=white,inner sep=0.7pt] at ({(\xf+\xfn)/2},7.1){$C_{\ci}$};
   }
-  % C0 = 0 into FA0 (far right) ; C8 out of FA7 (far left) up into the Sum box
-  \draw[Cw] (16.0+0.45,7.1) -- (18.2,7.1);
-  \node[anchor=west,font=\footnotesize] at (18.25,7.1) {$C_0$ (carry-in, tie to $0$)};
-  \draw[Cw] (7.0-0.45,7.1) -- (4.4,7.1) -- (4.4,8.55);
-  \draw[fill=red!14] (4.08,8.78) rectangle (4.72,9.42);  \node[font=\scriptsize] at (4.4,9.1){$C_8$};
+  % C0 = carry-in into FA1 (far right) ; C8 out of FA8 (far left) up into the Sum box
+  \draw[Cw] (19.1+0.45,7.1) -- (21.5,7.1);
+  \node[anchor=west,font=\footnotesize] at (21.55,7.1) {$C_0$ (carry-in, tie to $0$)};
+  \draw[Cw] (7.9-0.45,7.1) -- (6.4,7.1) -- (6.4,8.55);
+  \draw[fill=red!14] (6.08,8.78) rectangle (6.72,9.42);  \node[font=\scriptsize] at (6.4,9.1){$C_8$};
 
   % ---------- legend / explanation ----------
-  \node[anchor=north west,font=\footnotesize,text width=22.4cm] at (0.0,-1.0)
+  \node[anchor=north west,font=\footnotesize,text width=26cm] at (0.0,-1.1)
     {\textbf{How to wire it.}  Lay the two operand boxes side by side and the eight full-adder
-     boards in a row above them.  For each bit \(b\): run \textcolor{green!55!black}{$A_b$} into the
-     full adder's first input and \textcolor{cyan!60!black}{$B_b$} into its second; bring the
-     \textcolor{red!75}{carry} out of FA$_b$'s left into FA$_{b+1}$'s carry-in on the right, so it
-     ripples right\,$\to$\,left.  Tie FA$_0$'s carry-in $C_0$ to \textbf{0} to add two numbers on
-     their own.  Each FA$_b$ drives its \textcolor{violet!70}{sum bit $S_b$} straight up into the Sum
-     box, and FA$_7$'s carry-out is the 9th bit $C_8$.  This is a plain binary adder -- signed
+     boards in a row above them.  For each bit \(n\): run \textcolor{green!55!black}{$A_n$} into the
+     full adder's first input and \textcolor{cyan!60!black}{$B_n$} into its second; bring the
+     \textcolor{red!75}{carry} out of FA$_n$'s left into FA$_{n+1}$'s carry-in on the right, so it
+     ripples right\,$\to$\,left.  Tie FA$_1$'s carry-in $C_0$ to \textbf{0} to add two numbers on
+     their own.  Each FA$_n$ drives its \textcolor{violet!70}{sum bit $S_n$} straight up into the Sum
+     box, and FA$_8$'s carry-out is the 9th bit $C_8$.  This is a plain binary adder -- signed
      numbers, subtraction and overflow are the ALU's job, not the adder's.};
 
 \end{tikzpicture}

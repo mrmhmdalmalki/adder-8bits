@@ -7,13 +7,13 @@
 \usepackage{amsmath}
 \begin{document}
 \begin{tikzpicture}[line width=1.1pt, font=\sffamily]
-  \draw[thick, rounded corners=3pt, fill=orange!8] (0,0) rectangle (4.2,3.6);
+  \draw[rounded corners=3pt, fill=orange!8] (0,0) rectangle (4.2,3.6);
   \node[font=\bfseries] at (2.1,2.55) {8-bit};
   \node[font=\bfseries] at (2.1,1.95) {adder};
 
   % bus inputs A, B  (slash with "8")
   \foreach \y/\lab in {2.9/A, 1.9/B}{
-    \draw (-1.6,\y) node[left]{$\lab\,[7{:}0]$} -- (0,\y);
+    \draw (-1.6,\y) node[left]{$\lab\,[8{:}1]$} -- (0,\y);
     \draw (-0.85,\y-0.22) -- (-0.55,\y+0.22);
     \node[font=\tiny,anchor=south] at (-0.7,\y+0.18) {8};
   }
@@ -21,7 +21,7 @@
   \draw (-1.6,0.7) node[left]{$C_{\mathrm{in}}$} -- (0,0.7);
 
   % bus output S, carry out
-  \draw (4.2,2.4) -- (5.8,2.4) node[right]{$S\,[7{:}0]$};
+  \draw (4.2,2.4) -- (5.8,2.4) node[right]{$S\,[8{:}1]$};
   \draw (4.95,2.18) -- (5.25,2.62);
   \node[font=\tiny,anchor=south] at (5.1,2.58) {8};
   \draw (4.2,0.9) -- (5.8,0.9) node[right]{$C_{\mathrm{out}}$};

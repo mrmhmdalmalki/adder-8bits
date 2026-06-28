@@ -1,8 +1,8 @@
 # 8-Bit Adder (ripple-carry)
 
 This is a plain **8-bit binary adder**, the same kind found in any chip: it takes two 8-bit
-numbers — **A** (`A7…A0`) and **B** (`B7…B0`) — plus a **carry-in** (`C0`), and produces their
-8-bit **sum** (`S7…S0`) and a final **carry-out** (`C8`). It just adds; it does **not** care
+numbers — **A** (`A8…A1`) and **B** (`B8…B1`) — plus a **carry-in** (`C0`), and produces their
+8-bit **sum** (`S8…S1`) and a final **carry-out** (`C8`). It just adds; it does **not** care
 whether the bits are meant as signed or unsigned numbers.
 
 The carry-in/carry-out make it a general building block — tie `C0 = 0` to add two numbers on
@@ -35,16 +35,16 @@ That's **two XOR + two AND + one OR** per cell (it's literally two half-adders f
 ## Putting eight of them together — ripple carry
 
 Chain **eight full adders**, one per bit, and feed each one's carry-out into the next one's
-carry-in. The carry "ripples" from the least-significant bit (`FA0`, on the right) up to the
-most-significant (`FA7`, on the left):
+carry-in. The carry "ripples" from the least-significant bit (`FA1`, on the right) up to the
+most-significant (`FA8`, on the left):
 
 <img src="images/wiring.png" width="900">
 
 - The two operands sit in **two boxes side by side at the bottom** — `Input A` (green) and
-  `Input B` (cyan) — each one **8 separate bit-squares**.
-- For each bit `b`, `Ab` (green) goes into the full adder's first input and `Bb` (cyan) into its
-  second; the **Sum** box is on **top**, with `Sb` driven straight up out of `FAb`.
-- `FA0` gets carry-in `C0` (tie it to `0` to add two numbers on their own); the red carry chain
+  `Input B` (cyan) — each one **8 separate bit-squares** (`A1…A8`, `B1…B8`).
+- For each bit `n`, `An` (green) goes into the full adder's first input and `Bn` (cyan) into its
+  second; the **Sum** box is on **top**, with `Sn` driven straight up out of `FAn`.
+- `FA1` gets carry-in `C0` (tie it to `0` to add two numbers on their own); the red carry chain
   ripples right → left.
 - The last carry `C8` comes out the **top-left** — it's the **9th bit** of the answer (the
   carry-out).
