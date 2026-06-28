@@ -47,8 +47,8 @@
     \draw[Aw] (\xa,0.95) -- (\xa,\yl) -- (\xf-0.24,\yl) -- (\xf-0.24,6.4);
     % B bit -> FA right input (up, across its lane, up)
     \draw[Bw] (\xbb,0.95) -- (\xbb,\yl) -- (\xf+0.24,\yl) -- (\xf+0.24,6.4);
-    % sum bit -> sum box
-    \draw[Sw] (\xf,7.8) -- (\xf,8.78);
+    % sum bit -> sum box (stop at the box edge, like the input wires)
+    \draw[Sw] (\xf,7.8) -- (\xf,8.55);
   }
 
   % ---------- carry chain: FA_b Cout (left) -> FA_{b+1} Cin (right) ----------
@@ -62,7 +62,7 @@
   % C0 = 0 into FA0 (far right) ; C8 out of FA7 (far left) up into the Sum box
   \draw[Cw] (16.0+0.45,7.1) -- (18.2,7.1);
   \node[anchor=west,font=\footnotesize] at (18.25,7.1) {$C_0$ (carry-in, tie to $0$)};
-  \draw[Cw] (7.0-0.45,7.1) -- (4.4,7.1) -- (4.4,8.78);
+  \draw[Cw] (7.0-0.45,7.1) -- (4.4,7.1) -- (4.4,8.55);
   \draw[fill=red!14] (4.08,8.78) rectangle (4.72,9.42);  \node[font=\scriptsize] at (4.4,9.1){$C_8$};
 
   % ---------- legend / explanation ----------
