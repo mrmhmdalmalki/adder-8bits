@@ -1,0 +1,61 @@
+% ============================================================
+%  Full adder - logic diagram (the cell repeated 8 times).
+%      Sum  = A XOR B XOR Cin
+%      Cout = (A AND B) OR ( (A XOR B) AND Cin )
+%  = two half adders + an OR.  Built from XOR, AND, OR gate boards.
+%  Sum path runs along the top; the AND/OR carry path is kept low so
+%  the carry line dips UNDER the sum wiring instead of weaving through it.
+%  Compile:  pdflatex circuit.tex
+% ============================================================
+\documentclass[border=20pt]{standalone}
+\usepackage{circuitikz}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+
+\begin{document}
+\begin{circuitikz}[line width=1.1pt, scale=1.0, transform shape]
+  \ctikzset{logic ports=american, logic ports/thickness=1.1}
+
+  % ---------- gates ----------
+  \node[xor port] (x1) at (3.0,5.6) {};   % A XOR B      = sum1
+  \node[and port] (a1) at (3.0,3.0) {};   % A AND B      = carry1
+  \node[xor port] (x2) at (8.0,5.6) {};   % sum1 XOR Cin = Sum
+  \node[and port] (a2) at (8.0,2.8) {};   % sum1 AND Cin = carry2
+  \node[or port]  (o1) at (11.6,1.8) {};  % carry1 OR carry2 = Cout
+  \node[below=2pt,font=\scriptsize] at (x1.south) {XOR};
+  \node[below=2pt,font=\scriptsize] at (a1.south) {AND};
+  \node[below=2pt,font=\scriptsize] at (x2.south) {XOR};
+  \node[below=2pt,font=\scriptsize] at (a2.south) {AND};
+  \node[below=2pt,font=\scriptsize] at (o1.south) {OR};
+
+  % ---------- A and B (each fans out to XOR1 and AND1) ----------
+  \coordinate (Afan) at (0.5,0);
+  \coordinate (Bfan) at (1.1,0);
+  \draw (x1.in 1) -- ++(-4.6,0) node[ocirc]{} node[left]{$A$};
+  \draw (x1.in 2) -- ++(-4.6,0) node[ocirc]{} node[left]{$B$};
+  \draw (x1.in 1 -| Afan) |- (a1.in 1);   \fill (x1.in 1 -| Afan) circle (2pt);
+  \draw (x1.in 2 -| Bfan) |- (a1.in 2);   \fill (x1.in 2 -| Bfan) circle (2pt);
+
+  % ---------- sum1 (XOR1 out) -> XOR2 and AND2 ----------
+  \draw (x1.out) -- (5.4,5.6) coordinate (s1);   \fill (s1) circle (2pt);
+  \draw (s1) |- (x2.in 1);
+  \draw (s1) |- (a2.in 1);
+
+  % ---------- Cin (fans out to XOR2 and AND2) ----------
+  \coordinate (Cf) at (6.2,0.6);
+  \draw (-3.6,0.6) node[ocirc]{} node[left]{$C_{\mathrm{in}}$} -- (Cf);
+  \draw (Cf) |- (x2.in 2);   \fill (Cf) circle (2pt);
+  \draw (Cf) |- (a2.in 2);
+
+  % ---------- carry combine -> OR ----------
+  % carry1 (AND1) routed LOW, under everything, into the OR's lower input
+  \draw (a1.out) -- (3.9,3.0) -- (3.9,-0.6) -- (10.9,-0.6) |- (o1.in 2);
+  % carry2 (AND2) into the OR's upper input
+  \draw (a2.out) -- (10.7,2.8) |- (o1.in 1);
+
+  % ---------- outputs ----------
+  \draw (x2.out) -- (13.8,5.6) node[ocirc]{} node[right]{$\mathrm{Sum}$};
+  \draw (o1.out) -- (13.8,1.8) node[ocirc]{} node[right]{$C_{\mathrm{out}}$};
+
+\end{circuitikz}
+\end{document}
